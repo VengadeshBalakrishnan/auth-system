@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  api:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - MONGO_URI=mongodb://mongo:27017/authdb
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=supersecret
+    depends_on:
+      - mongo
+      - redis
+  mongo:
+    image: mongo:6
+    restart: always
+    volumes:
+      - mongo-data:/data/db
+  redis:
+    image: redis:7
+    restart: always
+
+volumes:
+  mongo-data:
